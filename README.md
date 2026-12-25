@@ -10,6 +10,7 @@ A single-file, offline habit tracker. No install or build step needed.
 - 7-day mini history per habit, 14-day activity heatmap, and 30-day completion rate
 - Light / dark theme
 - Automatic local storage plus JSON export and import for backups
+- Supports two languages: Persian (Farsi) and English.
 
 All data lives in your browser's `localStorage` on this device; use **Export** to back it up.
 
