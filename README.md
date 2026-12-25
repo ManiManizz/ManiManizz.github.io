@@ -16,5 +16,7 @@ All data lives in your browser's `localStorage` on this device; use **Export** t
 ##About
 
 I created this repository because I couldn't find a good cloud-based habit tracker that met my needs.
+
 Everyone is welcome to use it, report issues, and contribute through pull requests (PRs).
+
 MADE BY AI.
