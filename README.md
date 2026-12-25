@@ -12,3 +12,9 @@ A single-file, offline habit tracker. No install or build step needed.
 - Automatic local storage plus JSON export and import for backups
 
 All data lives in your browser's `localStorage` on this device; use **Export** to back it up.
+
+##About
+
+I created this repository because I couldn't find a good cloud-based habit tracker that met my needs.
+Everyone is welcome to use it, report issues, and contribute through pull requests (PRs).
+MADE BY AI.
