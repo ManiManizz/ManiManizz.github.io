@@ -2,10 +2,6 @@
 
 A single-file, offline habit tracker. No install or build step needed.
 
-## Use it
-
-Open `index.html` in any modern browser (double-click it, or drag it into a browser tab).
-
 ## Features
 
 - Create, edit, and delete habits with an icon and custom repeat days
