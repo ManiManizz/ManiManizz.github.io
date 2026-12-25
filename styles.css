@@ -25,10 +25,14 @@
     --danger: #d94b55;
     --shadow: 0 8px 24px rgba(30, 38, 70, 0.08);
   }
+  html[dir="rtl"] body {
+    font-family: "Vazirmatn", Tahoma, "Segoe UI", system-ui, sans-serif;
+  }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     margin: 0;
-    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Tahoma, sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
@@ -54,6 +58,8 @@
   .btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
   .btn.ghost:hover { color: var(--text); background: var(--surface-2); border-color: transparent; }
   .btn.danger { color: var(--danger); }
+  .btn:disabled { opacity: .3; cursor: default; }
+  .btn:disabled:hover { background: transparent; border-color: transparent; transform: none; }
   .btn:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
@@ -66,7 +72,7 @@
   .datebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
   .datebar h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
   .date-nav { display: flex; align-items: center; gap: 6px; }
-  .date-nav input[type=date] { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 7px 10px; font-size: 13px; }
+  .date-nav #datePicker, .date-nav #shamsiPicker { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 7px 10px; font-size: 13px; width: 116px; text-align: center; }
   .icon-btn { width: 34px; height: 34px; padding: 0; border-radius: 9px; font-size: 16px; }
 
   .progress-line { height: 7px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 0 0 16px; }
@@ -107,7 +113,7 @@
   .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
   .section-title h2 { margin: 0; font-size: 16px; }
   .legend { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-  .legend span { display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
   .heatmap { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; }
   .cell {
     aspect-ratio: 1; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2);

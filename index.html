@@ -1,9 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Habit Tracker</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
 
 </head>
@@ -11,32 +15,34 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>Habit Tracker<span class="dot">.</span></h1>
-      <div class="sub">Small steps, every day — saved locally in your browser.</div>
+      <h1><span data-i18n="appName">Habit Tracker</span><span class="dot">.</span></h1>
+      <div class="sub" data-i18n="subtitle">Small steps, every day — saved locally in your browser.</div>
     </div>
     <div class="actions">
+      <button class="btn" id="langBtn" title="Switch language">Farsi</button>
       <button class="btn" id="themeBtn" title="Toggle theme">☾ Dark</button>
-      <button class="btn" id="exportBtn" title="Download your data as JSON">Export</button>
-      <button class="btn" id="importBtn" title="Load data from JSON">Import</button>
+      <button class="btn" id="exportBtn" data-i18n="export" data-i18n-title="exportTitle" title="Download your data as JSON">Export</button>
+      <button class="btn" id="importBtn" data-i18n="import" data-i18n-title="importTitle" title="Load data from JSON">Import</button>
       <input type="file" id="importFile" accept="application/json,.json" hidden>
-      <button class="btn primary" id="addBtn">+ New habit</button>
+      <button class="btn primary" id="addBtn" data-i18n="newHabit">+ New habit</button>
     </div>
   </header>
 
   <section class="stats">
-    <div class="stat"><div class="label">Today</div><div class="value" id="statToday">0<small>/0</small></div></div>
-    <div class="stat"><div class="label">Best streak</div><div class="value" id="statStreak">0<small> days</small></div></div>
-    <div class="stat"><div class="label">Last 30 days</div><div class="value" id="statRate">0<small>%</small></div></div>
+    <div class="stat"><div class="label" data-i18n="todayLabel">Today</div><div class="value" id="statToday">0<small>/0</small></div></div>
+    <div class="stat"><div class="label" data-i18n="bestStreakLabel">Best streak</div><div class="value" id="statStreak">0<small> days</small></div></div>
+    <div class="stat"><div class="label" data-i18n="last30Label">Last 30 days</div><div class="value" id="statRate">0<small>%</small></div></div>
   </section>
 
   <section class="card">
     <div class="datebar">
       <h2 id="dateTitle">Today</h2>
       <div class="date-nav">
-        <button class="btn icon-btn" id="prevDay" title="Previous day">←</button>
-        <input type="date" id="datePicker" aria-label="Choose date">
-        <button class="btn icon-btn" id="nextDay" title="Next day">→</button>
-        <button class="btn" id="todayBtn">Today</button>
+        <button class="btn icon-btn" id="prevDay" data-i18n-title="prevDay" data-i18n-aria="prevDay" title="Previous day" aria-label="Previous day">←</button>
+        <input type="text" id="datePicker" inputmode="numeric" placeholder="d/m/yyyy" data-i18n-aria="chooseDate" aria-label="Choose date">
+        <input type="text" id="shamsiPicker" inputmode="numeric" placeholder="d/m/yyyy" data-i18n-aria="chooseDate" aria-label="Choose date" hidden>
+        <button class="btn icon-btn" id="nextDay" data-i18n-title="nextDay" data-i18n-aria="nextDay" title="Next day" aria-label="Next day">→</button>
+        <button class="btn" id="todayBtn" data-i18n="today">Today</button>
       </div>
     </div>
     <div class="progress-line"><div id="progressBar" style="width:0%"></div></div>
@@ -45,32 +51,32 @@
 
   <section class="card heatmap-wrap">
     <div class="section-title">
-      <h2>Activity · last 14 days</h2>
-      <div class="legend">Less <span style="background:var(--surface-2);border:1px solid var(--border)"></span><span style="background:rgba(124,140,255,.25)"></span><span style="background:rgba(124,140,255,.5)"></span><span style="background:rgba(124,140,255,.78)"></span><span style="background:var(--good)"></span> More</div>
+      <h2 data-i18n="activity">Activity · last 14 days</h2>
+      <div class="legend"><span data-i18n="less">Less</span><i style="background:var(--surface-2);border:1px solid var(--border)"></i><i style="background:rgba(124,140,255,.25)"></i><i style="background:rgba(124,140,255,.5)"></i><i style="background:rgba(124,140,255,.78)"></i><i style="background:var(--good)"></i><span data-i18n="more">More</span></div>
     </div>
     <div class="heatmap" id="heatmap"></div>
   </section>
 
   <footer>
-    Data stays on this device. <button class="btn ghost" id="resetBtn" style="padding:2px 6px;font-size:12px">Reset all data</button>
+    <span data-i18n="footer">Data stays on this device.</span> <button class="btn ghost" id="resetBtn" data-i18n="reset" style="padding:2px 6px;font-size:12px">Reset all data</button>
   </footer>
 </div>
 
 <dialog id="habitDialog">
   <form id="habitForm" method="dialog">
     <h2 id="dialogTitle">New habit</h2>
-    <label class="field"><span>Habit name</span>
-      <input type="text" id="nameInput" maxlength="60" placeholder="e.g. Read 20 minutes" required autocomplete="off">
+    <label class="field"><span data-i18n="nameLabel">Habit name</span>
+      <input type="text" id="nameInput" maxlength="60" data-i18n-placeholder="namePlaceholder" placeholder="e.g. Read 20 minutes" required autocomplete="off">
     </label>
     <div class="error" id="formError"></div>
-    <label class="field"><span>Icon</span>
+    <label class="field"><span data-i18n="iconLabel">Icon</span>
       <div class="choices" id="emojiChoices"></div>
     </label>
-    <label class="field"><span>Repeat on</span>
+    <label class="field"><span data-i18n="repeatLabel">Repeat on</span>
       <div class="day-toggles" id="dayChoices"></div>
     </label>
     <div class="modal-actions">
-      <button class="btn" type="button" id="cancelBtn">Cancel</button>
+      <button class="btn" type="button" id="cancelBtn" data-i18n="cancel">Cancel</button>
       <button class="btn primary" type="submit" id="saveBtn">Save habit</button>
     </div>
   </form>
